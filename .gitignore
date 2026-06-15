@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+
+# Virtual environment & local packages
+lib/
+venv/
+.venv/
+env/
+
+# Environment variables (contains secrets)
+.env
+
+# Data caches (regenerated at runtime)
+data/raw/*.csv
+
+# Logs
+logs/*.log
+
+# Jupyter
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
