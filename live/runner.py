@@ -22,7 +22,7 @@ from strategy.signals import (
     rsi_signal, macd_signal, put_call_ratio_signal,
     vix_pcr_confluence_signal, combined_signal,
 )
-from alerts.telegram import send_alert
+# from alerts.telegram import send_alert  # Telegram disabled for now
 
 logger = logging.getLogger(__name__)
 
@@ -139,16 +139,11 @@ def poll_and_signal(symbol: str = "NIFTY", interval_sec: int = 60) -> None:
             )
 
             if current_signal != 0:
-                send_alert(
-                    signal=signal_label,
-                    symbol=symbol,
-                    price=current_price,
-                    rsi=rsi_current,
-                    macd=macd_current,
-                    pcr=pcr_val,
-                    iv_pct=0.0,  # would need IV percentile calc here
-                    confidence=confidence,
-                )
+                # Telegram alerts disabled for now — log to console instead
+                print(f"\n{'='*40}")
+                print(f"  🚨 ALERT: {signal_label} {symbol} @ ₹{current_price:,.1f}")
+                print(f"  RSI={rsi_current} MACD={macd_current} PCR={pcr_val:.2f} Conf={confidence:.0%}")
+                print(f"{'='*40}\n")
 
             time.sleep(interval_sec)
 
